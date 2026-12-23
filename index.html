@@ -32,6 +32,7 @@ iframe { width: 100vw; height: calc(100vh - 45px); border: 0; display: none; }
   <button onclick="showPage('notes-1113/shape.html', this)">Notes</button>
   <button onclick="showPage('notes-1113/cmp.html', this)">Cmp</button>
   <button onclick="showPage('vfig-bench-ood-refine-1221/index.html', this)">VFIG-OOD</button>
+  <button onclick="showPage('qualitative-refine-1223/index.html', this)">Refine 定性对比</button>
 </div>
 <main id="guide">
   <div class="guide-title">Guide</div>
@@ -67,6 +68,10 @@ iframe { width: 100vw; height: calc(100vh - 45px); border: 0; display: none; }
     <section class="card">
       <h2>VFIG-OOD</h2>
       <p>VFIG-Bench-OOD 初步结果（198 张）：首稿 SFT+RL ck811（放大输入）｜ GPT-6.1-sol 修 1 处 ｜ refine SFT-3990 修 1 轮。</p>
+    </section>
+    <section class="card">
+      <h2>Refine 定性对比</h2>
+      <p>vfig_bench_143 和 our_test_900 全部图片：参考图 ｜ GPT-6.1-sol + codex ｜ 首稿（SFT+RL）｜ Refine turn-1 ｜ Refine turn-3，附定量指标表。</p>
     </section>
   </div>
 </main>
