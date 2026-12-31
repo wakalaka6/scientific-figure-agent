@@ -8,7 +8,9 @@
 body { margin: 0; font-family: Arial, sans-serif; background: #f6f7f9; color: #111; }
 .tabs { height: 44px; display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 0 12px; background: #fff; border-bottom: 1px solid #ddd; white-space: nowrap; }
 button { flex: none; height: 30px; padding: 0 14px; border: 1px solid #aaa; background: #fff; cursor: pointer; font-size: 14px; }
-button.active { background: #111; color: #fff; }
+button.main { border-color: #1f5fbf; color: #1f5fbf; font-weight: 700; }
+button.active { background: #111; border-color: #111; color: #fff; }
+.sep { flex: none; width: 1px; height: 24px; background: #aaa; margin: 0 4px; }
 #guide { padding: 24px; }
 .guide-title { font-size: 32px; font-weight: 700; margin: 20px 0 28px; }
 .cards { display: flex; flex-direction: column; gap: 22px; }
@@ -21,6 +23,10 @@ iframe { width: 100vw; height: calc(100vh - 45px); border: 0; display: none; }
 <body>
 <div class="tabs">
   <button class="active" onclick="showGuide(this)">Guide</button>
+  <button class="main" onclick="showPage('results-1231/comparison.html', this)">Comparison</button>
+  <button class="main" onclick="showPage('results-1231/generation.html', this)">Generation SFT → RL</button>
+  <button class="main" onclick="showPage('results-1231/refine.html', this)">Refine SFT → RL</button>
+  <span class="sep"></span>
   <button onclick="showPage('asset_gallery.html', this)">Assets</button>
   <button onclick="showPage('gallery.html', this)">Result Compare</button>
   <button onclick="showPage('hard-all-model-comparison/index.html', this)">Hard All Models</button>
@@ -37,6 +43,18 @@ iframe { width: 100vw; height: calc(100vh - 45px); border: 0; display: none; }
 <main id="guide">
   <div class="guide-title">Guide</div>
   <div class="cards">
+    <section class="card">
+      <h2>Comparison</h2>
+      <p>参考图 ｜ GPT-6.1-sol direct ｜ GPT-6.1-sol codex ｜ Ours-end-to-end，test_893 和 vfig_143 全部图片，附定量指标。</p>
+    </section>
+    <section class="card">
+      <h2>Generation SFT → RL</h2>
+      <p>生成模型的首稿，RL 前后逐图对比，附定量指标。</p>
+    </section>
+    <section class="card">
+      <h2>Refine SFT → RL</h2>
+      <p>同一张首稿各修 3 轮，refine 模型 RL 前后逐图对比，带每轮的红框和补丁，附定量指标。</p>
+    </section>
     <section class="card">
       <h2>Assets</h2>
       <p>Inspect GT, template.svg, SVG icon snippets, raster-required crops, and final filled.svg.</p>
